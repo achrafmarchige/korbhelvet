@@ -1,0 +1,378 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KorbHelvet â€“ Schweizer Preisvergleich fÃ¼r SupermÃ¤rkte (Android APK)</title>
+  <meta name="description" content="KorbHelvet vergleicht tÃ¤glich Lebensmittelpreise bei Migros, Coop, Denner, Lidl, Aldi Suisse und Otto's. Aktionen, smarter Warenkorb & 4 Sprachen (DE/FR/IT/RM)." />
+  <meta name="keywords" content="KorbHelvet, Schweizer Preisvergleich, Lebensmittelpreise Schweiz, Migros, Coop, Denner, Lidl, Aldi Suisse, Otto's, Aktionen, Warenkorb, Android APK" />
+  <meta property="og:title" content="KorbHelvet â€“ Schweizer Preisvergleich" />
+  <meta property="og:description" content="TÃ¤glicher Preisvergleich bei Migros, Coop, Denner, Lidl, Aldi Suisse und Otto's. Direkt als Android APK herunterladen." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://achrafmarchige.github.io/korbhelvet/" />
+  <meta property="og:image" content="https://achrafmarchige.github.io/korbhelvet/assets/featured.jpeg" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --bg: #0A0F0D;
+      --card: #161C1A;
+      --border: #1E2925;
+      --control: #26332E;
+      --accent: #34D399;
+      --accent-bright: #4ADE80;
+      --accent-fill: #162E25;
+      --amber: #F59E0B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 56px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 1.35rem; font-weight: 800; margin: 0; }
+    .brand-sub { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--control);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-fill);
+      border-color: var(--accent);
+      color: var(--accent-bright);
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .hero-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .shot-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .shot-card img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 2rem; line-height: 1.2; }
+    .hero p { color: var(--muted); margin: 0 0 18px; max-width: 680px; }
+    .stores { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .store-pill {
+      background: var(--bg);
+      border: 1px solid var(--control);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #052E16;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--control);
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2, .card h3 { margin: 0 0 8px; color: var(--accent); font-size: 1.05rem; }
+    .card p, .card li { color: var(--muted); margin: 0 0 8px; font-size: 0.92rem; }
+    ol { padding-left: 20px; margin: 0 0 10px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .note {
+      background: var(--accent-fill);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-top: 10px;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/logo.png" alt="KorbHelvet Logo" width="40" height="40" style="border-radius: 10px;" />
+        <div>
+          <p class="brand-title">KorbHelvet</p>
+          <p class="brand-sub" data-i18n="subtitle">Schweizer Preisvergleich</p>
+        </div>
+      </div>
+      <nav class="lang-bar" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="de" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" data-lang="it" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" data-lang="rm" onclick="setLang('rm')">RM</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1 data-i18n="heroTitle">Schweizer Supermarkt-Preise tÃ¤glich vergleichen</h1>
+          <p data-i18n="heroDesc">Vergleiche Grundnahrungsmittel, aktuelle Aktionen und deinen gesamten Warenkorb bei den grÃ¶ssten Schweizer DetailhÃ¤ndlern â€” schnell, kostenlos und ohne Benutzerkonto.</p>
+          <div class="stores">
+            <span class="store-pill">Migros</span>
+            <span class="store-pill">Coop</span>
+            <span class="store-pill">Denner</span>
+            <span class="store-pill">Lidl Schweiz</span>
+            <span class="store-pill">Aldi Suisse</span>
+            <span class="store-pill">Otto's</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://github.com/achrafmarchige/korbhelvet/releases/latest" target="_blank" rel="noopener" data-i18n="downloadBtn">Download APK (Android)</a>
+            <a class="btn-secondary" href="https://achrafmarchige.github.io/korbhelvet-legal/privacy-policy.html" target="_blank" rel="noopener" data-i18n="privacyBtn">DatenschutzerklÃ¤rung</a>
+          </div>
+        </div>
+        <div>
+          <img class="hero-img" src="assets/featured.jpeg" alt="KorbHelvet Schweizer Preisvergleich" />
+        </div>
+      </div>
+    </section>
+
+    <section class="screenshots-grid" aria-label="App Screenshots">
+      <div class="shot-card"><img src="assets/screen-1.jpeg" alt="KorbHelvet Preisvergleich" loading="lazy" /></div>
+      <div class="shot-card"><img src="assets/screen-2.jpeg" alt="KorbHelvet Produktdetails" loading="lazy" /></div>
+      <div class="shot-card"><img src="assets/screen-3.jpeg" alt="KorbHelvet Aktionen" loading="lazy" /></div>
+      <div class="shot-card"><img src="assets/screen-4.jpeg" alt="KorbHelvet Warenkorb" loading="lazy" /></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2 data-i18n="feat1Title">Preisvergleich</h2>
+        <p data-i18n="feat1Desc">6-LÃ¤den-PreisÃ¼bersicht pro Produkt mit Hervorhebung des gÃ¼nstigsten Preises sowie Filter nach Laden und Stufe (Value, Produkt, Bio).</p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="feat2Title">Aktuelle Aktionen</h2>
+        <p data-i18n="feat2Desc">Alle laufenden Rabatte und Sonderangebote Ã¼bersichtlich gebÃ¼ndelt im Aktionen-Tab.</p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="feat3Title">Smarter Warenkorb</h2>
+        <p data-i18n="feat3Desc">Stelle deinen Einkauf zusammen und sieh sofort, welcher Supermarkt fÃ¼r deinen gesamten Warenkorb am gÃ¼nstigsten ist. Lokal gespeichert, ohne Konto.</p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="feat4Title">4 Schweizer Sprachen</h2>
+        <p data-i18n="feat4Desc">VollstÃ¤ndig nutzbar auf Deutsch, FranÃ§ais, Italiano und Rumantsch.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 24px;">
+      <h2 data-i18n="installTitle">Android APK Installation (3 Schritte)</h2>
+      <ol>
+        <li data-i18n="step1">Tippe oben auf Â«Download APK (Android)Â» und lade die aktuelle `.apk`-Datei herunter.</li>
+        <li data-i18n="step2">Erlaube bei Bedarf die Installation aus dieser Quelle (Browser / Â«Unbekannte Apps installierenÂ»).</li>
+        <li data-i18n="step3">Ã–ffne die heruntergeladene APK-Datei und tippe auf Â«InstallierenÂ».</li>
+      </ol>
+      <div class="note" data-i18n="sideloadNote">Hinweis: Bei direkter APK-Installation zeigt Android standardmÃ¤ssig eine Sicherheitsabfrage fÃ¼r externe Quellen an.</div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="legalTitle">Rechtliches &amp; Hinweise</h2>
+      <p data-i18n="legalIndep">KorbHelvet ist ein unabhÃ¤ngiges Projekt und steht in keiner Verbindung zu Migros, Coop, Denner, Lidl, Aldi oder Otto's. Alle Marken gehÃ¶ren ihren jeweiligen EigentÃ¼mern.</p>
+      <p data-i18n="legalPrices">Alle Preisangaben dienen ausschliesslich der unverbindlichen Orientierung und kÃ¶nnen je nach Filiale oder Tageszeit abweichen. Produktdaten werden Ã¼ber Google Cloud Firestore auf Basis von <a href="https://skrimpers.com" target="_blank" rel="noopener">skrimpers.com</a> (CC BY 4.0) synchronisiert.</p>
+      <p data-i18n="legalAlcohol">Alkoholfreigabe / Jugendschutz: Die App zeigt zu reinen Preisvergleichszwecken auch alkoholische Produkte an. Es findet kein direkter Verkauf Ã¼ber die App statt; der Verkauf erfolgt ausschliesslich Ã¼ber die jeweiligen HÃ¤ndler gemÃ¤ss Schweizer Recht (ab 16 bzw. 18 Jahren).</p>
+      <p>
+        <a href="https://achrafmarchige.github.io/korbhelvet-legal/privacy-policy.html" target="_blank" rel="noopener" data-i18n="privacyBtn">DatenschutzerklÃ¤rung</a>
+        &nbsp;â€¢&nbsp;
+        <a href="mailto:hello123hellobom@gmail.com">hello123hellobom@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      KorbHelvet â€¢ Schweizer Preisvergleich
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      de: {
+        subtitle: "Schweizer Preisvergleich",
+        heroTitle: "Schweizer Supermarkt-Preise tÃ¤glich vergleichen",
+        heroDesc: "Vergleiche Grundnahrungsmittel, aktuelle Aktionen und deinen gesamten Warenkorb bei den grÃ¶ssten Schweizer DetailhÃ¤ndlern â€” schnell, kostenlos und ohne Benutzerkonto.",
+        downloadBtn: "Download APK (Android)",
+        privacyBtn: "DatenschutzerklÃ¤rung",
+        feat1Title: "Preisvergleich",
+        feat1Desc: "6-LÃ¤den-PreisÃ¼bersicht pro Produkt mit Hervorhebung des gÃ¼nstigsten Preises sowie Filter nach Laden und Stufe (Value, Produkt, Bio).",
+        feat2Title: "Aktuelle Aktionen",
+        feat2Desc: "Alle laufenden Rabatte und Sonderangebote Ã¼bersichtlich gebÃ¼ndelt im Aktionen-Tab.",
+        feat3Title: "Smarter Warenkorb",
+        feat3Desc: "Stelle deinen Einkauf zusammen und sieh sofort, welcher Supermarkt fÃ¼r deinen gesamten Warenkorb am gÃ¼nstigsten ist. Lokal gespeichert, ohne Konto.",
+        feat4Title: "4 Schweizer Sprachen",
+        feat4Desc: "VollstÃ¤ndig nutzbar auf Deutsch, FranÃ§ais, Italiano und Rumantsch.",
+        installTitle: "Android APK Installation (3 Schritte)",
+        step1: "Tippe oben auf Â«Download APK (Android)Â» und lade die aktuelle .apk-Datei herunter.",
+        step2: "Erlaube bei Bedarf die Installation aus dieser Quelle (Browser / Â«Unbekannte Apps installierenÂ»).",
+        step3: "Ã–ffne die heruntergeladene APK-Datei und tippe auf Â«InstallierenÂ».",
+        sideloadNote: "Hinweis: Bei direkter APK-Installation zeigt Android standardmÃ¤ssig eine Sicherheitsabfrage fÃ¼r externe Quellen an.",
+        legalTitle: "Rechtliches & Hinweise",
+        legalIndep: "KorbHelvet ist ein unabhÃ¤ngiges Projekt und steht in keiner Verbindung zu Migros, Coop, Denner, Lidl, Aldi oder Otto's. Alle Marken gehÃ¶ren ihren jeweiligen EigentÃ¼mern.",
+        legalAlcohol: "Alkoholfreigabe / Jugendschutz: Die App zeigt zu reinen Preisvergleichszwecken auch alkoholische Produkte an. Es findet kein direkter Verkauf Ã¼ber die App statt; der Verkauf erfolgt ausschliesslich Ã¼ber die jeweiligen HÃ¤ndler gemÃ¤ss Schweizer Recht (ab 16 bzw. 18 Jahren)."
+      },
+      fr: {
+        subtitle: "Comparateur de prix suisse",
+        heroTitle: "Comparez les prix des supermarchÃ©s suisses chaque jour",
+        heroDesc: "Comparez les produits de base, les offres actuelles et votre panier complet chez les principaux dÃ©taillants suisses â€” rapide, gratuit et sans compte.",
+        downloadBtn: "TÃ©lÃ©charger l'APK (Android)",
+        privacyBtn: "Politique de confidentialitÃ©",
+        feat1Title: "Comparaison des prix",
+        feat1Desc: "Vue des prix sur 6 enseignes avec mise en avant du meilleur prix et filtres par magasin et niveau (Value, Produit, Bio).",
+        feat2Title: "Offres actuelles",
+        feat2Desc: "Toutes les promotions en cours regroupÃ©es dans l'onglet Offres.",
+        feat3Title: "Panier intelligent",
+        feat3Desc: "Composez votre panier et voyez immÃ©diatement quel magasin est le moins cher au total. StockÃ© localement, sans compte.",
+        feat4Title: "4 langues suisses",
+        feat4Desc: "EntiÃ¨rement utilisable en Deutsch, FranÃ§ais, Italiano et Rumantsch.",
+        installTitle: "Installation APK Android (3 Ã©tapes)",
+        step1: "Appuyez sur Â« TÃ©lÃ©charger l'APK (Android) Â» et tÃ©lÃ©chargez le fichier .apk.",
+        step2: "Autorisez l'installation depuis cette source si demandÃ© (Sources inconnues).",
+        step3: "Ouvrez le fichier APK tÃ©lÃ©chargÃ© et appuyez sur Â« Installer Â».",
+        sideloadNote: "Remarque : lors d'une installation directe d'APK, Android affiche une invite de sÃ©curitÃ© standard.",
+        legalTitle: "Mentions lÃ©gales",
+        legalIndep: "KorbHelvet est un projet indÃ©pendant non affiliÃ© Ã  Migros, Coop, Denner, Lidl, Aldi ou Otto's.",
+        legalAlcohol: "Alcool / Protection de la jeunesse : l'app affiche des produits alcoolisÃ©s uniquement Ã  des fins de comparaison. Aucune vente directe n'a lieu dans l'app (16/18+ selon la loi suisse)."
+      },
+      it: {
+        subtitle: "Confronto prezzi svizzero",
+        heroTitle: "Confronta ogni giorno i prezzi dei supermercati svizzeri",
+        heroDesc: "Confronta i beni di prima necessitÃ , le offerte attuali e il tuo carrello completo nei principali rivenditori svizzeri â€” veloce, gratuito e senza account.",
+        downloadBtn: "Scarica APK (Android)",
+        privacyBtn: "Informativa sulla privacy",
+        feat1Title: "Confronto prezzi",
+        feat1Desc: "Panoramica su 6 negozi con evidenziazione del prezzo piÃ¹ basso e filtri per negozio e livello (Value, Prodotto, Bio).",
+        feat2Title: "Offerte attuali",
+        feat2Desc: "Tutte le promozioni attive raccolte nella scheda Offerte.",
+        feat3Title: "Carrello intelligente",
+        feat3Desc: "Componi il tuo carrello e scopri subito quale supermercato conviene di piÃ¹. Salvato localmente, senza account.",
+        feat4Title: "4 lingue svizzere",
+        feat4Desc: "Utilizzabile in Deutsch, FranÃ§ais, Italiano e Rumantsch.",
+        installTitle: "Installazione APK Android (3 passaggi)",
+        step1: "Tocca Â« Scarica APK (Android) Â» e scarica il file .apk.",
+        step2: "Consenti l'installazione da questa fonte se richiesto.",
+        step3: "Apri il file APK scaricato e tocca Â« Installa Â».",
+        sideloadNote: "Nota: per l'installazione diretta di un APK, Android mostra un avviso di sicurezza standard.",
+        legalTitle: "Note legali",
+        legalIndep: "KorbHelvet Ã¨ un progetto indipendente non affiliato a Migros, Coop, Denner, Lidl, Aldi o Otto's.",
+        legalAlcohol: "Alcol / Tutela dei minori: l'app mostra prodotti alcolici solo per il confronto prezzi. Nessuna vendita diretta nell'app (16/18+ secondo la legge svizzera)."
+      },
+      rm: {
+        subtitle: "Cumparegliaziun da pretschs svizra",
+        heroTitle: "Cumpareglia mintga di ils pretschs dals supermartgads svizzers",
+        heroDesc: "Cumpareglia products da basa, offertas actualas e tes chigner cumplet tar ils pli gronds commerziants svizzers â€” svelt, gratuit e senza conto.",
+        downloadBtn: "Telechargiar APK (Android)",
+        privacyBtn: "Protecziun da datas",
+        feat1Title: "Cumparegliaziun",
+        feat1Desc: "Survista da 6 stizuns cun il meglier pretsch e filters tenor stizun e stgalim (Value, Product, Bio).",
+        feat2Title: "Offertas actualas",
+        feat2Desc: "Tuttas las acziuns actualas en il tab Offertas.",
+        feat3Title: "Chigner intelligent",
+        feat3Desc: "Mettia ensemen tes chigner e vesa subit tge stizun Ã¨ il pli bunmartgÃ . MemorisÃ  localmain, senza conto.",
+        feat4Title: "4 linguas svizras",
+        feat4Desc: "Cumplettamain utilisabel en Deutsch, FranÃ§ais, Italiano e Rumantsch.",
+        installTitle: "Installaziun APK Android (3 pass)",
+        step1: "Smatga sin Â« Telechargiar APK (Android) Â» e telechargia la datoteca .apk.",
+        step2: "Permetta l'installaziun da questa funtauna sche dumandÃ .",
+        step3: "Avra la datoteca APK e smatga sin Â« Installar Â».",
+        sideloadNote: "Avis: tar l'installaziun directa d'in APK mussa Android ina dumonda da segirezza standard.",
+        legalTitle: "Infurmaziuns legalas",
+        legalIndep: "KorbHelvet Ã¨ in project independent e n'Ã¨ betg affiliÃ  a Migros, Coop, Denner, Lidl, Aldi u Otto's.",
+        legalAlcohol: "Alcohol / Protecziun da giuvenils: l'app mussa products alcolics mo per cumparegliar pretschs. Nagina vendita directa en l'app (16/18+ tenor la lescha svizra)."
+      }
+    };
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.de;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+    }
+  </script>
+</body>
+</html>
+
